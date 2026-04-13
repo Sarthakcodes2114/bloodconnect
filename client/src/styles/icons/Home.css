@@ -1,0 +1,9 @@
+/* CSS for Home Icon */
+.nav-icon-home {
+  transition: all 0.3s ease;
+}
+
+.nav-link.active .nav-icon-home {
+  color: var(--primary);
+  filter: drop-shadow(0 0 5px rgba(230, 57, 70, 0.3));
+}

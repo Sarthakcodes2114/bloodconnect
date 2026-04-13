@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="#FF1E40" stroke="none">
+  <defs>
+    <!-- True optical glow using stacked blurs of the solid red shape -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur2" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" transform="translate(4, 4)" filter="url(#glow)"/>
+</svg>
