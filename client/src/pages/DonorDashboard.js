@@ -40,8 +40,8 @@ function DonorDashboard() {
   const fetchPublicData = async () => {
     try {
       const [reqRes, campRes] = await Promise.all([
-        fetch('http://localhost:5000/api/requests'),
-        fetch('http://localhost:5000/api/hospitals/camps')
+        fetch('/api/requests'),
+        fetch('/api/hospitals/camps')
       ]);
       if (reqRes.ok) setBloodRequests(await reqRes.json());
       if (campRes.ok) setCamps(await campRes.json());
@@ -52,7 +52,7 @@ function DonorDashboard() {
 
   const fetchHistory = async (token) => {
     try {
-      const response = await fetch('http://localhost:5000/api/donors/history', {
+      const response = await fetch('/api/donors/history', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -168,7 +168,7 @@ function DonorDashboard() {
             <form onSubmit={async (e) => {
               e.preventDefault();
               try {
-                const res = await fetch('http://localhost:5000/api/donors/profile', {
+                const res = await fetch('/api/donors/profile', {
                   method: 'PUT',
                   headers: {
                     'Content-Type': 'application/json',
@@ -233,7 +233,7 @@ function DonorDashboard() {
                     return;
                   }
 
-                  const res = await fetch('http://localhost:5000/api/donors/history', {
+                  const res = await fetch('/api/donors/history', {
                     method: 'POST',
                     headers: {
                       'Content-Type': 'application/json',

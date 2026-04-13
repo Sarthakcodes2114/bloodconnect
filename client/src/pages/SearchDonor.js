@@ -9,7 +9,7 @@ function SearchDonor() {
   const fetchDonors = async (query = '') => {
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/donors/search${query}`);
+      const response = await fetch(`/api/donors/search${query}`);
       const data = await response.json();
       setResults(data);
     } catch (error) {

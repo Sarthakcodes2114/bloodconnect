@@ -3,7 +3,7 @@
  * Centralized HTTP client for all API calls with error handling
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+export const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
 
 class ApiClient {
   constructor(baseURL = API_BASE_URL) {

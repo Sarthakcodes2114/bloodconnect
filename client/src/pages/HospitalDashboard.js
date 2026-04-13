@@ -31,7 +31,7 @@ function HospitalDashboard() {
       const hName = name || hospitalInfo?.name;
       if (!hName) return;
 
-      const response = await fetch(`http://localhost:5000/api/hospitals/pending-donations?hospitalName=${encodeURIComponent(hName)}`);
+      const response = await fetch(`/api/hospitals/pending-donations?hospitalName=${encodeURIComponent(hName)}`);
       const data = await response.json();
       if (response.ok) {
         setPendingDonations(data);
@@ -49,7 +49,7 @@ function HospitalDashboard() {
       const hName = name || hospitalInfo?.name;
       if (!hName) return;
 
-      const response = await fetch(`http://localhost:5000/api/hospitals/patient-requests?hospitalName=${encodeURIComponent(hName)}`);
+      const response = await fetch(`/api/hospitals/patient-requests?hospitalName=${encodeURIComponent(hName)}`);
       const data = await response.json();
       if (response.ok) {
         setPatientRequests(data);
@@ -63,7 +63,7 @@ function HospitalDashboard() {
 
   const handleApprove = async (donationId) => {
     try {
-      const response = await fetch('http://localhost:5000/api/hospitals/approve-donation', {
+      const response = await fetch('/api/hospitals/approve-donation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ donationId, hospitalId: hospitalInfo.name })
@@ -79,7 +79,7 @@ function HospitalDashboard() {
 
   const handleFulfillRequest = async (requestId) => {
     try {
-      const response = await fetch('http://localhost:5000/api/hospitals/fulfill-request', {
+      const response = await fetch('/api/hospitals/fulfill-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ requestId })
@@ -161,7 +161,7 @@ function HospitalDashboard() {
             <form onSubmit={async (e) => {
               e.preventDefault();
               try {
-                const res = await fetch('http://localhost:5000/api/hospitals/camp', {
+                const res = await fetch('/api/hospitals/camp', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({

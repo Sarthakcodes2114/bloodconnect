@@ -28,6 +28,20 @@ app.use('/api/requests', require('./routes/requestRoutes'));
 app.use('/api/hospitals', require('./routes/hospitalRoutes'));
 app.use('/api/admin-users', require('./routes/adminRoutes'));
 
+// Serve static assets in production
+const path = require('path');
+if (process.env.NODE_ENV === 'production') {
+    // Set static folder
+    app.use(express.static(path.join(__dirname, '../client/build')));
+
+    app.get('*', (req, res) => {
+        // Don't serve API routes as HTML
+        if (!req.path.startsWith('/api')) {
+            res.sendFile(path.resolve(__dirname, '../client', 'build', 'index.html'));
+        }
+    });
+}
+
 // Seed a default admin and some samples on startup if none exist
 const Admin = require('./models/Admin');
 const Camp = require('./models/Camp');

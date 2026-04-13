@@ -26,19 +26,19 @@ function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const donorRes = await fetch('http://localhost:5000/api/donors');
+      const donorRes = await fetch('/api/donors');
       const donorData = await donorRes.json();
       setDonors(donorData);
-      const requestRes = await fetch('http://localhost:5000/api/requests');
+      const requestRes = await fetch('/api/requests');
       const requestData = await requestRes.json();
       setRequests(requestData);
-      const hospitalRes = await fetch('http://localhost:5000/api/hospitals');
+      const hospitalRes = await fetch('/api/hospitals');
       setHospitals(await hospitalRes.json());
-      const campRes = await fetch('http://localhost:5000/api/hospitals/camps');
+      const campRes = await fetch('/api/hospitals/camps');
       setCamps(await campRes.json());
-      const donRes = await fetch('http://localhost:5000/api/donors/all-donations');
+      const donRes = await fetch('/api/donors/all-donations');
       setDonations(await donRes.json());
-      const adminUsersRes = await fetch('http://localhost:5000/api/admin-users');
+      const adminUsersRes = await fetch('/api/admin-users');
       setAdmins(await adminUsersRes.json());
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -49,7 +49,7 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchAdminList = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/auth/admins');
+        const res = await fetch('/api/auth/admins');
         const data = await res.json();
         setAdminList(data);
         if (data.length > 0) setUsername(data[0].username);
@@ -78,7 +78,7 @@ function AdminDashboard() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/api/auth/admin-login', {
+      const response = await fetch('/api/auth/admin-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -101,7 +101,7 @@ function AdminDashboard() {
   const handleDeleteDonor = async (id) => {
     if (window.confirm('Are you sure you want to delete this donor?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/donors/${id}`, {
+        const response = await fetch(`/api/donors/${id}`, {
           method: 'DELETE',
         });
         if (response.ok) {
@@ -116,7 +116,7 @@ function AdminDashboard() {
   const handleDeleteRequest = async (id) => {
     if (window.confirm('Are you sure you want to delete this blood request?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/requests/${id}`, {
+        const response = await fetch(`/api/requests/${id}`, {
           method: 'DELETE',
         });
         if (response.ok) {
@@ -131,7 +131,7 @@ function AdminDashboard() {
   const handleDeleteHospital = async (id) => {
     if (window.confirm('Are you sure you want to delete this hospital?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/hospitals/${id}`, {
+        const response = await fetch(`/api/hospitals/${id}`, {
           method: 'DELETE',
         });
         if (response.ok) {
@@ -147,7 +147,7 @@ function AdminDashboard() {
     e.preventDefault();
     const { _id, username, email, password } = editingAdmin;
     try {
-      const response = await fetch(`http://localhost:5000/api/admin-users/${_id}`, {
+      const response = await fetch(`/api/admin-users/${_id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, email, password: password || undefined })
@@ -165,7 +165,7 @@ function AdminDashboard() {
   const handleDeleteAdmin = async (id) => {
     if (window.confirm('Are you sure you want to delete this admin?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/admin-users/${id}`, {
+        const response = await fetch(`/api/admin-users/${id}`, {
           method: 'DELETE',
         });
         if (response.ok) {
@@ -179,7 +179,7 @@ function AdminDashboard() {
 
   const handleApproveDonation = async (id) => {
     try {
-      const response = await fetch('http://localhost:5000/api/hospitals/approve-donation', {
+      const response = await fetch('/api/hospitals/approve-donation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ donationId: id, hospitalId: 'Admin' })
@@ -194,7 +194,7 @@ function AdminDashboard() {
 
   const handleRejectDonation = async (id) => {
     try {
-      const response = await fetch('http://localhost:5000/api/hospitals/reject-donation', {
+      const response = await fetch('/api/hospitals/reject-donation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ donationId: id })
@@ -211,7 +211,7 @@ function AdminDashboard() {
     if (!id) return;
     if (window.confirm('Are you sure you want to BLOCK this user? This will delete their account.')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/donors/${id}`, {
+        const response = await fetch(`/api/donors/${id}`, {
           method: 'DELETE',
         });
         if (response.ok) {
@@ -228,7 +228,7 @@ function AdminDashboard() {
 
   const handleRejectRequest = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/requests/${id}/status`, {
+      const response = await fetch(`/api/requests/${id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'Rejected' })
