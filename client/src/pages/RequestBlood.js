@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Droplets, MapPin, Activity, Phone } from 'lucide-react';
+import { User, Droplets, MapPin, Phone } from 'lucide-react';
 
 function RequestBlood() {
   const [formData, setFormData] = useState({

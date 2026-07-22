@@ -104,4 +104,5 @@ class DonationHistoryService {
   }
 }
 
-export default new DonationHistoryService();
+const donationHistoryService = new DonationHistoryService();
+export default donationHistoryService;

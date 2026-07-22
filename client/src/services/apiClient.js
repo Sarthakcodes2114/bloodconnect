@@ -97,4 +97,5 @@ export class ApiError extends Error {
   }
 }
 
-export default new ApiClient();
+const apiClient = new ApiClient();
+export default apiClient;

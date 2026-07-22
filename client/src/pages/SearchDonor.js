@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, MapPin, Droplets } from 'lucide-react';
+import { MapPin, Droplets } from 'lucide-react';
 
 function SearchDonor() {
   const [search, setSearch] = useState({ bloodGroup: '', location: '' });
